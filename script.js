@@ -1,4 +1,4 @@
- const WA_NUMBER = "233000000000"; // ← your WhatsApp number, no + or spaces
+ const WA_NUMBER = "2330535508676"; // ← your WhatsApp number, no + or spaces
 const $ = id => document.getElementById(id);
 const store = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const toast = m => {const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)};
