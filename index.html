@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohemaa's Beauty Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGO symbol (reused) -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b76e79"/><stop offset=".5" stop-color="#e8d3a8"/><stop offset="1" stop-color="#d9bd8c"/></linearGradient>
+<symbol id="logo" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="55" fill="#141012" stroke="url(#rg)" stroke-width="2.5"/>
+<circle cx="60" cy="60" r="48" fill="none" stroke="url(#rg)" stroke-width=".8"/>
+<path d="M60 22c-22 0-34 16-34 36s12 36 34 36 34-16 34-36-12-36-34-36zm0 11c14 0 22 11 22 25S74 83 60 83 38 72 38 58s8-25 22-25z" fill="url(#rg)"/>
+<path d="M60 44c-5 6-10 8-10 14a10 10 0 0020 0c0-6-5-8-10-14z" fill="#141012"/>
+<path d="M88 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="url(#rg)"/>
+</symbol></defs></svg>
+
+<nav>
+  <a class="brand" href="#home"><svg width="38" height="38"><use href="#logo"/></svg>Ohemaa's Beauty Hub</a>
+  <button class="menu" onclick="document.querySelector('nav ul').classList.toggle('show')">☰</button>
+  <ul onclick="this.classList.remove('show')">
+    <li><a href="#services">Services</a></li><li><a href="#shop">Shop</a></li>
+    <li><a href="#book">Book</a></li><li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+    <li><button id="cartBtn" onclick="toggleCart()">Cart (<span id="cc">0</span>)</button></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <svg viewBox="0 0 120 120"><use href="#logo"/></svg>
+  <h1>Discover Beauty, Embrace Fashion, Experience Excellence.</h1>
+  <p>Ohemaa's Beauty Hub – Where Beauty Meets Fashion and Self-Care.</p>
+  <div class="row"><a class="btn" href="#shop">Shop Now</a><a class="btn ghost" href="#book">Book Appointment</a></div>
+</header>
+
+<section class="welcome reveal">
+  <div class="welcome-copy">
+    <h2>Welcome</h2>
+    <p>Your one-stop destination in Accra for makeup artistry, fashion, massage and nail care. Luxury, delivered with warmth.</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85" alt="Elegant fashion styling">
+</section>
+
+<section id="services" class="dark">
+  <h2 class="reveal">Our Services</h2><p class="sub">Crafted for every occasion</p>
+  <div class="grid" id="svcGrid"></div>
+</section>
+
+<section id="shop">
+  <h2 class="reveal">Fashion Collection</h2><p class="sub">Men · Women · Children</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<div class="offer"><h2>Promotional Offer</h2><p>Book any makeup session this month and enjoy 10% off a nail service. Edit this banner from your admin panel.</p></div>
+
+<section id="book">
+  <h2 class="reveal">Book an Appointment</h2><p class="sub">Choose a service, date and time</p>
+  <div class="form card">
+    <label>Service</label><select id="bService"></select>
+    <label>Date</label><input type="date" id="bDate">
+    <label>Time</label><div class="slots" id="slots"></div>
+    <input id="bName" placeholder="Your full name">
+    <input id="bPhone" placeholder="Phone number (e.g. 024 000 0000)" type="tel">
+    <button class="btn" onclick="submitBooking()">Request Appointment</button>
+  </div>
+</section>
+
+<section class="dark">
+  <h2>What Clients Say</h2><p class="sub">Trusted by our community</p>
+  <div class="grid">
+    <div class="card" style="color:var(--black)"><p>"My wedding makeup was flawless and lasted all day!"</p><p class="price">— Abena K.</p></div>
+    <div class="card" style="color:var(--black)"><p>"The massage was pure bliss. I'm booking again."</p><p class="price">— Kofi M.</p></div>
+    <div class="card" style="color:var(--black)"><p>"Beautiful outfits for the whole family, delivered fast."</p><p class="price">— Efua A.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2><p class="sub">Makeup · Fashion · Nails · Our Space</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section id="about" class="dark">
+  <h2>About Us</h2>
+  <div class="grid" style="margin-top:30px">
+    <div><h3 style="color:var(--gold)">Mission</h3><p>To make every client feel beautiful, confident and cared for.</p></div>
+    <div><h3 style="color:var(--gold)">Vision</h3><p>To be Ghana's most trusted home of beauty, fashion and self-care.</p></div>
+    <div><h3 style="color:var(--gold)">Values</h3><p>Excellence, elegance, honesty and customer satisfaction.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2><p class="sub">We'd love to hear from you</p>
+  <div class="two">
+    <div>
+      <p>📞 +233 00 000 0000<br>💬 <a href="#" onclick="wa('Hello Ohemaa\'s Beauty Hub!');return false">WhatsApp us</a><br>✉️ hello@ohemaasbeautyhub.com<br>📍 Your street address, Accra, Ghana<br>🕘 Mon–Sat 9am–7pm · Sun 12pm–5pm</p>
+      <p style="margin-top:10px">Instagram · Facebook · TikTok</p>
+      <iframe src="https://www.google.com/maps?q=Accra,Ghana&output=embed" loading="lazy"></iframe>
+    </div>
+    <div class="card">
+      <input id="eName" placeholder="Your name"><input id="eMail" placeholder="Email or phone">
+      <textarea id="eMsg" rows="5" placeholder="Your message"></textarea>
+      <button class="btn" onclick="enquiry()">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ohemaa's Beauty Hub · Where Beauty Meets Fashion and Self-Care</footer>
+
+<aside id="drawer">
+  <h3 style="font-size:1.8rem">Your Cart</h3>
+  <div id="cartLines"></div>
+  <p style="margin:14px 0"><b>Total: GH₵ <span id="total">0</span></b></p>
+  <input id="cName" placeholder="Full name"><input id="cPhone" placeholder="Phone" type="tel">
+  <textarea id="cAddr" rows="2" placeholder="Delivery address"></textarea>
+  <button class="btn" style="width:100%;margin-bottom:8px" onclick="pay()">Pay (MoMo / Card)</button>
+  <button class="btn ghost" style="width:100%;color:var(--rose)" onclick="orderWA()">Order via WhatsApp</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px;color:var(--black)" onclick="toggleCart()">Close</button>
+</aside>
+<div id="toast"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
